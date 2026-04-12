@@ -11,6 +11,7 @@ const AuthProvider = ({ children }) => {
 
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [isAdmin, setIsAdmin] = useState(false);
 
     const createUser = (email, password) => {
         setLoading(true);
@@ -48,6 +49,14 @@ const AuthProvider = ({ children }) => {
         }
     }, []);
 
+    useEffect(() => {
+        if (user?.email) {
+            fetch(`http://localhost:3000/users/admin/${user.email}`)
+                .then(res => res.json())
+                .then(data => setIsAdmin(data.admin));
+        }
+    }, [user]);
+
     const authData = {
         user,
         setUser,
@@ -57,7 +66,8 @@ const AuthProvider = ({ children }) => {
         loading,
         setLoading,
         updateUser,
-        googleSignIn
+        googleSignIn,
+        isAdmin
     };
 
     return <AuthContext value={authData}>

@@ -78,6 +78,7 @@ const AddVehicle = () => {
                                             <option>SUV</option>
                                             <option>Electric</option>
                                             <option>Van</option>
+                                            <option>Cycle</option>
                                         </select>
                                     </div>
                                     <div>

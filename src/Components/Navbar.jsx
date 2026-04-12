@@ -7,7 +7,7 @@ import { FaBars, FaMoon } from "react-icons/fa6";
 
 const Navbar = () => {
     const [open, setOpen] = useState(false);
-    const { user, logOut } = use(AuthContext);
+    const { user, logOut, isAdmin } = use(AuthContext);
     const [theme, setTheme] = useState("light");
 
     const toggleTheme = () => {
@@ -39,7 +39,11 @@ const Navbar = () => {
                 <div className="hidden md:flex gap-6 text-white text-lg">
                     <Link to="/">Home</Link>
                     <Link to="/vehicles">All Vehicles</Link>
-                    <Link to="/add-vehicle">Add Vehicle</Link>
+                    {
+                        isAdmin && (
+                            <Link to="/add-vehicle">Add Vehicle</Link>
+                        )
+                    }
                     <Link to="/my-vehicles">My Vehicles</Link>
                     <Link to="/my-bookings">My Bookings</Link>
                 </div>
