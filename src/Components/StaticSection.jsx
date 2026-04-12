@@ -34,7 +34,8 @@ const StaticSection = () => {
         </div>
       </section>
 
-      <section className="bg-[#788475] rounded-lg p-8 text-white flex flex-col md:flex-row items-center gap-6">
+      <section className="bg-linear-to-r from-[#415a77] via-[#778da9] to-[#1b263b]
+        shadow-xl rounded-lg p-8 text-white flex flex-col md:flex-row items-center gap-6">
         <img
           src="https://i.ibb.co.com/5xcngDLP/car-rent.webp"
           alt="About TravelEase"

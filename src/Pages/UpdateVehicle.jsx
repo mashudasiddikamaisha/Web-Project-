@@ -68,7 +68,7 @@ const UpdateVehicle = () => {
         return <Loading></Loading>
     }
 
-    return (<div className="max-w-xl mx-auto p-6"> <h2 className="text-2xl font-bold mb-4 text-[#6b756a]">Update Vehicle</h2>
+    return (<div className="max-w-xl mx-auto p-6"> <h2 className="text-2xl font-bold mb-4 text-[#778da9]">Update Vehicle</h2>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <label> Vehicle Name
@@ -95,7 +95,7 @@ const UpdateVehicle = () => {
                 <input type="text" name="location" value={formData.location} onChange={handleChange} className="w-full px-3 py-2 border rounded-md" required />
             </label>
 
-            <button type="submit" className="bg-[#6b756a] text-white py-2 rounded-md hover:bg-[#586158] transition">Save Updates</button>
+            <button type="submit" className="bg-[#778da9] border-none hover:bg-[#1b263b] text-white py-2 rounded-md transition">Save Updates</button>
         </form>
 
         <ToastContainer position="top-right" autoClose={2000} hideProgressBar />

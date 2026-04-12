@@ -17,32 +17,32 @@ const Login = () => {
         const password = form.password.value;
         signIn(email, password)
             .then(() => {
-                toast.success('Login Successful', {duration: 5000});
+                toast.success('Login Successful', { duration: 5000 });
                 navigate(location.state?.from?.pathname || '/');
             })
             .catch(err => {
                 setError(err.code || err.message);
-                toast.error("Login Failed", {duration: 5000});
+                toast.error("Login Failed", { duration: 5000 });
             });
     };
 
     const handleGoogleLogin = () => {
         googleSignIn()
             .then(() => {
-                toast.success('Logged in with Google.', {duration: 5000});
+                toast.success('Logged in with Google.', { duration: 5000 });
                 navigate(location.state?.from?.pathname || '/');
             })
             .catch(err => {
                 setError(err.message);
-                toast.error(err.message, {duration: 5000});
+                toast.error(err.message, { duration: 5000 });
             });
     };
 
     return (
-        <div className="flex justify-center items-center min-h-screen bg-linear-to-b from-[#788475] to-[#a0ac9e] px-4">
+        <div className="flex justify-center items-center min-h-screen bg-linear-to-b from-[#415a77] to-[#778da9] px-4">
             <Toaster position='top-right' toastOptions={{duration: 5000}}></Toaster>
             <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 sm:p-10 transition-colors">
-                <h2 className="text-center text-3xl sm:text-4xl font-bold text-[#788475] dark:text-green-200 mb-6">Login</h2>
+                <h2 className="text-center text-3xl sm:text-4xl font-bold text-[#778da9] dark:text-blue mb-6">Login</h2>
                 <form onSubmit={handleLogin} className="space-y-5">
                     <div className="flex flex-col">
                         <label className="mb-2 font-medium">Email</label>
@@ -75,7 +75,7 @@ const Login = () => {
 
                     {error && <p className='text-red-500 text-sm'>{error}</p>}
 
-                    <button type='submit' className='btn w-full bg-[#788475] border-none hover:bg-[#657064] text-white mt-2'>Login</button>
+                    <button type='submit' className='btn w-full bg-[#778da9] border-none hover:bg-[#1b263b] text-white mt-2'>Login</button>
 
                     <div className='flex items-center my-4'>
                         <div className='grow border-t border-gray-300'></div>

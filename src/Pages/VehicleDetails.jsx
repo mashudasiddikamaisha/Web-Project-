@@ -1,11 +1,21 @@
-import React, { use } from "react";
-import { useLoaderData } from "react-router";
+import React, { use, useEffect, useState } from "react";
+import { useLoaderData, useParams } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
 
 const VehicleDetails = () => {
     const { result: vehicle } = useLoaderData();
     const { user } = use(AuthContext);
+    const [reviews, setReviews] = useState([]);
+
+    useEffect(() => {
+        if (!vehicle?._id) return;
+
+        fetch(`http://localhost:3000/reviews/${vehicle._id}`)
+            .then(res => res.json())
+            .then(data => setReviews(data))
+            .catch(err => console.error(err));
+    }, [vehicle?._id]);
 
     const handleBooking = async () => {
         if (!user?.email) {
@@ -55,21 +65,27 @@ const VehicleDetails = () => {
 
                 <div className="flex-1 flex flex-col gap-4">
 
-                    <h1 className="text-3xl font-bold text-[#6b756a]">{vehicle.vehicleName}</h1>
+                    <h1 className="text-3xl font-bold text-[#778da9]">{vehicle.vehicleName}</h1>
 
-                    <p className="text-gray-700"><span className="font-bold text-[#6b756a]">Category:</span> {vehicle.category}</p>
+                    <p className="text-gray-700"><span className="font-bold text-[#778da9]">Category:</span> {vehicle.category}</p>
 
-                    <p className="text-gray-700"><span className="font-bold text-[#6b756a]">Location:</span> {vehicle.location}</p>
+                    <p className="text-gray-700"><span className="font-bold text-[#778da9]">Location:</span> {vehicle.location}</p>
 
-                    <p className="text-gray-700"><span className="font-bold text-[#6b756a]">Price:</span> ${vehicle.pricePerDay} / day</p>
+                    <p className="text-gray-700"><span className="font-bold text-[#778da9]">Price:</span> ${vehicle.pricePerDay} / day</p>
 
-                    <p className="text-gray-700"><span className="font-bold text-[#6b756a]">Availability:</span> {vehicle.availability}</p>
+                    <p className="text-gray-700"><span className="font-bold text-[#778da9]">Availability:</span> {vehicle.availability}</p>
 
-                    <p className="text-gray-700"><span className="font-bold text-[#6b756a]">Owner:</span> {vehicle.owner}</p>
+                    <p className="text-gray-700"><span className="font-bold text-[#778da9]">Owner:</span> {vehicle.owner}</p>
 
-                    <p className="text-[#596159] mt-4">{vehicle.description || "No additional description available."}</p>
-
-                    <button onClick={handleBooking} className="mt-auto bg-[#6b756a] hover:bg-[#596159] text-white py-2 px-6 rounded-md font-semibold transition border border-[#596159]">Book Now</button>
+                    <p className="text-[#778da9] mt-4">{vehicle.description || "No additional description available."}</p>
+                    {reviews.map(r => (
+                        <div key={r._id} className="border p-2 mt-2">
+                            <p className="font-bold">{r.userName}</p>
+                            <p>{"★".repeat(r.rating)}</p>
+                            <p>{r.comment}</p>
+                        </div>
+                    ))}
+                    <button onClick={handleBooking} className="mt-auto w-full bg-linear-to-r from-[#415a77] to-[#778da9] hover:opacity-90 text-sm text-white py-2 px-6 rounded-md font-semibold transition border border-[#596159]">Book Now</button>
                 </div>
             </div>
         </div>

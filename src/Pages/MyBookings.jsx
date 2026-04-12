@@ -57,7 +57,7 @@ const MyBookings = () => {
                             <div className="p-5">
                                 <h2
                                     className="text-xl font-semibold mb-2"
-                                    style={{ color: "#6b756a" }}
+                                    style={{ color: "#778da9" }}
                                 >
                                     {booking.vehicleName}
                                 </h2>

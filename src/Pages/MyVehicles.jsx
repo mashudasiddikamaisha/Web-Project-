@@ -94,20 +94,20 @@ const MyVehicles = () => {
 
                 <td className="flex gap-2 flex-wrap">
                   <Link to={`/vehicleDetails/${vehicle._id}`}>
-                    <button className="px-6 py-2 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition">
+                    <button className="px-6 py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
                       View
                     </button>
                   </Link>
 
                   <Link to={`/update-vehicle/${vehicle._id}`}>
-                    <button className="px-6 py-2 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition">
+                    <button className="px-6 py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
                       Update
                     </button>
                   </Link>
 
                   <button
                     onClick={() => handleDeleteVehicle(vehicle._id)}
-                    className="px-6 py-2 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition"
+                    className="px-6 py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition"
                   >
                     Delete
                   </button>
@@ -152,20 +152,20 @@ const MyVehicles = () => {
 
             <div className="mt-4 flex flex-col gap-2">
               <Link to={`/vehicleDetails/${vehicle._id}`}>
-                <button className="w-full py-2 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition">
+                <button className="w-full py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
                   View
                 </button>
               </Link>
 
               <Link to={`/update-vehicle/${vehicle._id}`}>
-                <button className="w-full py-2 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition">
+                <button className="w-full py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
                   Update
                 </button>
               </Link>
 
               <button
                 onClick={() => handleDeleteVehicle(vehicle._id)}
-                className="w-full py-2 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition"
+                className="w-full py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition"
               >
                 Delete
               </button>

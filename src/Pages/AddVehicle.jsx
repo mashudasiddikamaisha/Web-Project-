@@ -47,7 +47,7 @@ const AddVehicle = () => {
         <div className="py-10">
             <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} />
 
-            <h1 className="text-center text-3xl font-bold mb-6 text-[#6b756a] dark:text-[#9aa599]">Add Vehicle</h1>
+            <h1 className="text-center text-3xl font-bold mb-6 text-[#778da9] dark:text-[#9aa599]">Add Vehicle</h1>
 
             <div className="w-11/12 mx-auto p-8 bg-base-100 dark:bg-gray-900 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 mb-20">
 
@@ -56,7 +56,7 @@ const AddVehicle = () => {
                     <div className="grid grid-cols-12 gap-8">
 
                         <div className="col-span-12 md:col-span-6">
-                            <h2 className="text-xl font-bold mb-4 text-[#6b756a] dark:text-[#9aa599]">Vehicle Information</h2>
+                            <h2 className="text-xl font-bold mb-4 text-[#778da9] dark:text-[#9aa599]">Vehicle Information</h2>
 
                             <div className="space-y-4">
                                 <div>
@@ -102,7 +102,7 @@ const AddVehicle = () => {
 
                         <div className="col-span-12 md:col-span-6">
 
-                            <h2 className="text-xl font-bold mb-4 text-[#6b756a] dark:text-[#9aa599]">Owner & Rental Details</h2>
+                            <h2 className="text-xl font-bold mb-4 text-[#778da9] dark:text-[#9aa599]">Owner & Rental Details</h2>
 
                             <div className="space-y-4">
 
@@ -139,7 +139,7 @@ const AddVehicle = () => {
                     </div>
 
                     <div className="w-full flex justify-center mt-8">
-                        <button type="submit" className="px-8 py-3 rounded-lg font-semibold text-white bg-[#6b756a] hover:bg-[#586158] transition">Add Vehicle</button>
+                        <button type="submit" className="px-8 py-3 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">Add Vehicle</button>
                     </div>
 
                 </form>

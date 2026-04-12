@@ -23,35 +23,37 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="w-full bg-[#788475] shadow-md px-6 py-3">
+        <nav className="w-full bg-linear-to-r from-[#415a77] via-[#778da9] to-[#1b263b]
+         text-white shadow-md px-6 py-3">
             <div className="flex justify-between items-center">
-                <div className="text-3xl font-bold text-white">
+                <div className="text-3xl font-bold">
                     <Link to="/">TravelEase</Link>
                 </div>
 
                 <button
-                    className="md:hidden text-white text-3xl"
+                    className="md:hidden text-3xl"
                     onClick={() => setOpen(!open)}
                 >
                     <FaBars />
                 </button>
 
-                <div className="hidden md:flex gap-6 text-white text-lg">
+                <div className="hidden md:flex gap-6 text-lg">
                     <Link to="/">Home</Link>
                     <Link to="/vehicles">All Vehicles</Link>
                     {
-                        isAdmin && (
+                        isAdmin && <>
                             <Link to="/add-vehicle">Add Vehicle</Link>
-                        )
+                            <Link to="/my-vehicles">My Vehicles</Link>
+                        </>
                     }
-                    <Link to="/my-vehicles">My Vehicles</Link>
+
                     <Link to="/my-bookings">My Bookings</Link>
                 </div>
 
-                <div className="hidden md:flex items-center gap-3 text-white">
+                <div className="hidden md:flex items-center gap-3">
                     <button
                         onClick={toggleTheme}
-                        className="px-3 py-1 rounded bg-white text-[#788475] hover:bg-gray-300 transition"
+                        className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition "
                     >
                         {theme === "light" ? (
                             <>
@@ -63,8 +65,8 @@ const Navbar = () => {
 
                     {!user ? (
                         <>
-                            <Link to="/login" className="px-3 py-1 rounded hover:bg-white hover:text-[#788475] transition">Login</Link>
-                            <Link to="/register" className="px-3 py-1 rounded hover:bg-white hover:text-[#788475] transition">Register</Link>
+                            <Link to="/login" className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">Login</Link>
+                            <Link to="/register" className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition">Register</Link>
                         </>
                     ) : (
                         <>
@@ -81,11 +83,15 @@ const Navbar = () => {
             </div>
 
             {open && (
-                <div className="md:hidden mt-3 flex flex-col gap-3 text-white text-lg bg-[#6b756a] p-4 rounded-lg animate-slideDown">
+                <div className="md:hidden mt-3 flex flex-col gap-3 text-white text-lg bg-white/10 hover:bg-white/20 border border-white/20 transition p-4 rounded-lg animate-slideDown">
                     <Link to="/" onClick={() => setOpen(false)}>Home</Link>
                     <Link to="/vehicles" onClick={() => setOpen(false)}>All Vehicles</Link>
-                    <Link to="/add-vehicle" onClick={() => setOpen(false)}>Add Vehicle</Link>
-                    <Link to="/my-vehicles" onClick={() => setOpen(false)}>My Vehicles</Link>
+                    {
+                        isAdmin && <>
+                            <Link to="/add-vehicle" onClick={() => setOpen(false)}>Add Vehicle</Link>
+                            <Link to="/my-vehicles" onClick={() => setOpen(false)}>My Vehicles</Link>
+                        </>
+                    }
                     <Link to="/my-bookings" onClick={() => setOpen(false)}>My Bookings</Link>
                     <button
                         onClick={toggleTheme}

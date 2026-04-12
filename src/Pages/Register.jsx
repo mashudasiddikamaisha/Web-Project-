@@ -32,18 +32,52 @@ const Register = () => {
             setPasswordError("");
         }
 
+        // createUser(email, password)
+        //     .then((result) => {
+        //         const user = result.user;
+        //         updateUser({ displayName: name, photoURL: photo })
+        //             .then(() => {
+        //                 setUser({ ...user, displayName: name, photoURL: photo });
+        //                 toast.success("Registered successfully!");
+        //                 navigate("/");
+        //             }).catch(() => {
+        //                 setUser(user);
+        //             });
+        //     }).catch((error) => {
+        //         toast.error(error.message);
+        //     });
         createUser(email, password)
             .then((result) => {
                 const user = result.user;
+
                 updateUser({ displayName: name, photoURL: photo })
                     .then(() => {
+
+                        const userInfo = {
+                            name,
+                            email,
+                            photo,
+                            role: "user"   // default role
+                        };
+
+                        fetch("http://localhost:3000/users", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(userInfo)
+                        });
+
                         setUser({ ...user, displayName: name, photoURL: photo });
+
                         toast.success("Registered successfully!");
                         navigate("/");
-                    }).catch(() => {
+                    })
+                    .catch(() => {
                         setUser(user);
                     });
-            }).catch((error) => {
+            })
+            .catch((error) => {
                 toast.error(error.message);
             });
     };
@@ -61,10 +95,10 @@ const Register = () => {
     };
 
     return (
-        <div className='flex justify-center items-center min-h-screen bg-linear-to-b from-[#788475] to-[#a0ac9e] px-4'>
-                <Toaster position="top-right" toastOptions={{ duration: 5000 }} /> 
+        <div className='flex justify-center items-center min-h-screen bg-linear-to-b from-[#415a77] to-[#778da9] px-4'>
+            <Toaster position="top-right" toastOptions={{ duration: 5000 }} />
             <div className='w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 sm:p-10 transition-colors'>
-                <h2 className='text-center text-3xl sm:text-4xl font-bold text-[#788475] mb-6'>Create Your Account</h2>
+                <h2 className='text-center text-3xl sm:text-4xl font-bold text-[#778da9] mb-6'>Create Your Account</h2>
                 <form onSubmit={handleRegister} className='space-y-5'>
                     <div className='flex flex-col'>
                         <label className='mb-2 font-medium'>Name</label>
@@ -82,10 +116,10 @@ const Register = () => {
                     <div className='flex flex-col relative'>
                         <label className='mb-2 font-medium'>Password</label>
                         <input name='password' type='password' placeholder='Enter your Password' required className='input input-bordered w-full pr-10 focus:ring-[#788475]' />
-                        
+
                         {passwordError && <p className='text-xs text-red-500 mt-1'>{passwordError}</p>}
                     </div>
-                    <button type='submit' className='btn w-full bg-[#788475] border-none hover:bg-[#657064] text-white mt-2'>Register</button>
+                    <button type='submit' className='btn w-full bg-[#778da9] border-none hover:bg-[#1b263b] text-white mt-2'>Register</button>
 
                     <div className='flex items-center my-4'>
                         <div className='grow border-t border-gray-300'></div>

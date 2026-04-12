@@ -4,7 +4,7 @@ import { Link } from "react-router";
 const Banner = () => {
   return (
     <section className="relative w-full h-[90vh] flex items-center justify-center text-center overflow-hidden">
-      
+
       <img
         src="https://i.ibb.co.com/5xcngDLP/car-rent.webp" alt="Hero Background"
         className="absolute w-full h-full object-cover -z-10"
@@ -21,7 +21,7 @@ const Banner = () => {
         </p>
 
         <Link to="/vehicles">
-          <button className="btn bg-[#788475] hover:bg-[#657064] text-white px-6 py-3 rounded-lg text-lg transition">
+          <button className="btn bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-lg text-lg transition">
             All Vehicles
           </button>
         </Link>

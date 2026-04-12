@@ -6,7 +6,8 @@ import { Link } from 'react-router';
 
 const Footer = () => {
     return (
-        <footer className="w-full bg-[#788475] text-white py-10 mt-10">
+        <footer className="w-full bg-linear-to-r from-[#415a77] via-[#778da9] to-[#1b263b]
+        shadow-xl text-white py-10 mt-10">
             <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
 
                 <div className="text-4xl font-bold text-center md:text-left">

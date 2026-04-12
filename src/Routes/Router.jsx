@@ -13,6 +13,7 @@ import UpdateVehicle from "../Pages/UpdateVehicle";
 import AllVehicles from "../Pages/AllVehicles";
 import Error404 from "../Pages/Error404";
 import AdminRoute from "../Provider/AdminRoute";
+import Review from "../Pages/Review";
 
 const router = createBrowserRouter([
     {
@@ -50,6 +51,12 @@ const router = createBrowserRouter([
                 element: <AdminRoute>
                     <MyVehicles></MyVehicles>
                 </AdminRoute>
+            },
+            {
+                path: "/review/:id",
+                element: <PrivateRoute>
+                    <Review />
+                </PrivateRoute>
             },
             {
                 path: "/vehicleDetails/:id",

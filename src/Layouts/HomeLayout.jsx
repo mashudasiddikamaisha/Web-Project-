@@ -5,7 +5,7 @@ import Footer from '../Components/Footer';
 
 const HomeLayout = () => {
     return (
-        <div>
+        <div >
             <Navbar></Navbar>
             <Outlet>
 

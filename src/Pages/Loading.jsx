@@ -10,7 +10,7 @@ const Loading = () => {
   });
 
   return (
-    <div className="w-full h-screen flex flex-col justify-center items-center bg-[#f9fafb]">
+    <div className="w-full h-screen flex flex-col justify-center items-center bg-[#778da9]">
       <animated.div
         style={props}
         className="w-16 h-16 rounded-full"
@@ -18,13 +18,13 @@ const Loading = () => {
         <div
           className="w-full h-full rounded-full"
           style={{
-            backgroundColor: "#6b756a",
+            backgroundColor: "#415a77",
             boxShadow: "0 0 20px rgba(107, 117, 106, 0.4)"
           }}
         ></div>
       </animated.div>
 
-      <p className="text-gray-600 text-lg font-medium mt-4">
+      <p className="text-white text-lg font-medium mt-4">
         Loading...
       </p>
     </div>
