@@ -7,7 +7,7 @@ const Error404 = () => {
     <div className="w-full h-screen flex flex-col justify-center items-center bg-[#f9fafb] px-4 text-center">
       <motion.h1
         className="text-[8rem] font-bold mb-6"
-        style={{ color: "#6b756a" }}
+        style={{ color: "#778da9" }}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 120 }}
@@ -32,7 +32,7 @@ const Error404 = () => {
         <Link to="/">
           <button
             className="px-6 py-3 rounded-lg font-semibold text-white text-lg transition"
-            style={{ backgroundColor: "#6b756a" }}
+            style={{ backgroundColor: "#778da9" }}
           >
             Go Back Home
           </button>

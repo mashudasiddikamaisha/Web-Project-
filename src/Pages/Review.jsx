@@ -42,12 +42,11 @@ const Review = () => {
 
     return (
         <div className="p-6">
-            <h2 className="text-2xl font-bold mb-4">Give Review</h2>
+            <h2 className="text-2xl text-[#778da9] font-bold mb-4">Give Review</h2>
 
             <form onSubmit={handleSubmit}>
 
-                {/* STAR RATING */}
-                <div className="mb-3">
+                <div className="mb-3 text-gray-500">
                     <p>Rating (out of 5)</p>
                     {[1, 2, 3, 4, 5].map(num => (
                         <button
@@ -70,7 +69,7 @@ const Review = () => {
                     required
                 />
 
-                <button className="mt-3 px-4 py-2 bg-green-600 text-white">
+                <button className="mt-3 px-4 py-2 bg-[#778da9] border-none hover:bg-[#1b263b] text-white">
                     Submit Review
                 </button>
             </form>

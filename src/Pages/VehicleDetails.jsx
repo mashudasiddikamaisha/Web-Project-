@@ -2,6 +2,7 @@ import React, { use, useEffect, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import toast, { Toaster } from "react-hot-toast";
+import { FaStar } from "react-icons/fa";
 
 const VehicleDetails = () => {
     const { result: vehicle } = useLoaderData();
@@ -78,13 +79,21 @@ const VehicleDetails = () => {
                     <p className="text-gray-700"><span className="font-bold text-[#778da9]">Owner:</span> {vehicle.owner}</p>
 
                     <p className="text-[#778da9] mt-4">{vehicle.description || "No additional description available."}</p>
+                   
                     {reviews.map(r => (
-                        <div key={r._id} className="border p-2 mt-2">
-                            <p className="font-bold">{r.userName}</p>
-                            <p>{"★".repeat(r.rating)}</p>
-                            <p>{r.comment}</p>
+                        <div key={r._id} className="border-gray-400 border p-2 mt-2 rounded">
+                            <p className="font-bold text-[#778da9]">{r.userName}</p>
+
+                            <div className="flex text-yellow-500">
+                                {[...Array(r.rating)].map((_, i) => (
+                                    <FaStar key={i} />
+                                ))}
+                            </div>
+
+                            <p className="text-gray-500">{r.comment}</p>
                         </div>
                     ))}
+
                     <button onClick={handleBooking} className="mt-auto w-full bg-linear-to-r from-[#415a77] to-[#778da9] hover:opacity-90 text-sm text-white py-2 px-6 rounded-md font-semibold transition border border-[#596159]">Book Now</button>
                 </div>
             </div>
