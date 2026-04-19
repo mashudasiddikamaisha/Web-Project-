@@ -9,15 +9,16 @@ const MyVehicles = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`https://travel-ease-server-phi.vercel.app/vehicles?userEmail=${user.email}`, {
-        headers: {
-          authorization: `Bearer ${user.accessToken}`,
-        },
-      })
+      fetch(
+        `https://travel-ease-server-phi.vercel.app/vehicles?userEmail=${user.email}`,
+        {
+          headers: {
+            authorization: `Bearer ${user.accessToken}`,
+          },
+        }
+      )
         .then((res) => res.json())
-        .then((data) => {
-          setVehicles(data);
-        });
+        .then((data) => setVehicles(data));
     }
   }, [user]);
 
@@ -27,21 +28,24 @@ const MyVehicles = () => {
       text: "This will delete the vehicle permanently!",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
+      confirmButtonColor: "#3b82f6",
+      cancelButtonColor: "#ef4444",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`https://travel-ease-server-phi.vercel.app/vehicles/${_id}`, {
-          method: "DELETE",
-        })
+        fetch(
+          `https://travel-ease-server-phi.vercel.app/vehicles/${_id}`,
+          {
+            method: "DELETE",
+          }
+        )
           .then((res) => res.json())
           .then((data) => {
             if (data.deletedCount) {
               Swal.fire("Deleted!", "Vehicle has been removed.", "success");
-
-              const remaining = vehicles.filter((v) => v._id !== _id);
-              setVehicles(remaining);
+              setVehicles((prev) =>
+                prev.filter((v) => v._id !== _id)
+              );
             }
           });
       }
@@ -49,65 +53,74 @@ const MyVehicles = () => {
   };
 
   return (
-    <div className="p-5 max-w-full">
-      <h3 className="text-xl md:text-2xl font-bold mb-4">
+    <div className="min-h-screen px-4 py-10 bg-gradient-to-br from-[#233452] via-[#415a77] to-[#778da9]">
+
+      {/* Title */}
+      <h3 className="text-2xl font-bold text-center text-blue-400 mt-8 mb-6">
         My Vehicles: {vehicles.length}
       </h3>
 
-      <div className="hidden md:block overflow-x-auto w-full">
-        <table className="table w-full min-w-[650px]">
-          <thead>
+      {/* TABLE (desktop) */}
+      <div className="hidden md:block max-w-6xl mx-auto overflow-x-auto">
+        <table className="w-full text-white border border-white/10 rounded-xl overflow-hidden backdrop-blur-xl bg-white/10">
+
+          <thead className="text-blue-400 border-b border-white/10">
             <tr>
-              <th>#</th>
-              <th>Vehicle</th>
-              <th>Category</th>
-              <th>Price/Day</th>
-              <th>Location</th>
-              <th>Actions</th>
+              <th className="p-3">#</th>
+              <th className="p-3">Vehicle</th>
+              <th className="p-3">Category</th>
+              <th className="p-3">Price</th>
+              <th className="p-3">Location</th>
+              <th className="p-3">Actions</th>
             </tr>
           </thead>
 
           <tbody>
             {vehicles.map((vehicle, index) => (
-              <tr key={vehicle._id}>
-                <td>{index + 1}</td>
+              <tr
+                key={vehicle._id}
+                className="border-t border-white/10 hover:bg-white/5 transition"
+              >
+                <td className="p-3">{index + 1}</td>
 
-                <td>
+                <td className="p-3">
                   <div className="flex items-center gap-3">
-                    <div className="avatar">
-                      <div className="mask mask-squircle w-12 h-12">
-                        <img src={vehicle.coverImage} alt="vehicle" />
-                      </div>
-                    </div>
+                    <img
+                      src={vehicle.coverImage}
+                      className="w-12 h-12 rounded-lg object-cover"
+                      alt=""
+                    />
                     <div>
-                      <div className="font-bold">{vehicle.vehicleName}</div>
-                      <div className="text-sm opacity-50">
+                      <p className="font-semibold text-white">
+                        {vehicle.vehicleName}
+                      </p>
+                      <p className="text-xs text-gray-300">
                         Owner: {vehicle.owner}
-                      </div>
+                      </p>
                     </div>
                   </div>
                 </td>
 
-                <td>{vehicle.category}</td>
-                <td>${vehicle.pricePerDay}</td>
-                <td>{vehicle.location}</td>
+                <td className="text-gray-200">{vehicle.category}</td>
+                <td className="text-gray-200">${vehicle.pricePerDay}</td>
+                <td className="text-gray-200">{vehicle.location}</td>
 
-                <td className="flex gap-2 flex-wrap">
+                <td className="p-3 flex gap-2 flex-wrap">
                   <Link to={`/vehicleDetails/${vehicle._id}`}>
-                    <button className="px-6 py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
+                    <button className="px-4 py-1 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-sm transition">
                       View
                     </button>
                   </Link>
 
                   <Link to={`/update-vehicle/${vehicle._id}`}>
-                    <button className="px-6 py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
+                    <button className="px-4 py-1 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-sm transition">
                       Update
                     </button>
                   </Link>
 
                   <button
                     onClick={() => handleDeleteVehicle(vehicle._id)}
-                    className="px-6 py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition"
+                    className="px-4 py-1 rounded-lg bg-red-500 hover:bg-red-600 text-white text-sm transition"
                   >
                     Delete
                   </button>
@@ -118,33 +131,34 @@ const MyVehicles = () => {
         </table>
       </div>
 
-      <div className="md:hidden space-y-4 mt-4">
-        {vehicles.map((vehicle, index) => (
+      {/* MOBILE CARDS */}
+      <div className="md:hidden space-y-4 mt-6 max-w-xl mx-auto">
+        {vehicles.map((vehicle) => (
           <div
             key={vehicle._id}
-            className="p-4 rounded-xl shadow-md bg-white border"
+            className="bg-white/10 backdrop-blur-xl border border-white/10 rounded-2xl p-4 text-white"
           >
             <div className="flex gap-3">
               <img
                 src={vehicle.coverImage}
-                className="w-24 h-24 rounded-lg object-cover"
-                alt="vehicle"
+                className="w-24 h-24 rounded-xl object-cover"
+                alt=""
               />
 
-              <div className="flex flex-col justify-between">
-                <h2 className="text-lg font-semibold">{vehicle.vehicleName}</h2>
-                <p className="text-sm opacity-70">Owner: {vehicle.owner}</p>
-
-                <p className="text-sm">
-                  <span className="font-semibold">Category:</span>{" "}
+              <div>
+                <h2 className="text-lg font-semibold text-blue-400">
+                  {vehicle.vehicleName}
+                </h2>
+                <p className="text-sm text-gray-300">
+                  Owner: {vehicle.owner}
+                </p>
+                <p className="text-sm text-gray-300">
                   {vehicle.category}
                 </p>
-                <p className="text-sm">
-                  <span className="font-semibold">Price/Day:</span> $
-                  {vehicle.pricePerDay}
+                <p className="text-sm text-gray-300">
+                  ${vehicle.pricePerDay} / day
                 </p>
-                <p className="text-sm">
-                  <span className="font-semibold">Location:</span>{" "}
+                <p className="text-sm text-gray-300">
                   {vehicle.location}
                 </p>
               </div>
@@ -152,20 +166,20 @@ const MyVehicles = () => {
 
             <div className="mt-4 flex flex-col gap-2">
               <Link to={`/vehicleDetails/${vehicle._id}`}>
-                <button className="w-full py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
+                <button className="w-full py-2 rounded-lg bg-blue-500 hover:bg-blue-600 transition">
                   View
                 </button>
               </Link>
 
               <Link to={`/update-vehicle/${vehicle._id}`}>
-                <button className="w-full py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">
+                <button className="w-full py-2 rounded-lg bg-blue-500 hover:bg-blue-600 transition">
                   Update
                 </button>
               </Link>
 
               <button
                 onClick={() => handleDeleteVehicle(vehicle._id)}
-                className="w-full py-2 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition"
+                className="w-full py-2 rounded-lg bg-red-500 hover:bg-red-600 transition"
               >
                 Delete
               </button>

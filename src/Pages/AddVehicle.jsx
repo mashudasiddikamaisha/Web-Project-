@@ -1,6 +1,7 @@
 import React, { use } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import { AuthContext } from "../Provider/AuthProvider";
+import { motion } from "framer-motion";
 
 const AddVehicle = () => {
     const { user } = use(AuthContext);
@@ -29,13 +30,9 @@ const AddVehicle = () => {
             body: JSON.stringify(formData),
         })
             .then((res) => res.json())
-            .then((data) => {
+            .then(() => {
                 toast.success("Vehicle added successfully!");
-
                 e.target.reset();
-
-                setTimeout(() => {
-                }, 1500);
             })
             .catch((err) => {
                 toast.error("Unexpected Error Occurred!");
@@ -44,110 +41,133 @@ const AddVehicle = () => {
     };
 
     return (
-        <div className="py-10">
-            <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} />
+        <div className="py-12 px-4 md:px-10">
 
-            <h1 className="text-center text-3xl font-bold mb-6 text-[#778da9] dark:text-[#9aa599]">Add Vehicle</h1>
+            <ToastContainer />
 
-            <div className="w-11/12 mx-auto p-8 bg-base-100 dark:bg-gray-900 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 mb-20">
+            {/* Title */}
+            <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center text-4xl font-bold text-blue-400 mt-8 mb-8"
+            >
+                Add Vehicle
+            </motion.h1>
 
-                <form onSubmit={handleSubmit} className="flex flex-col justify-between">
+            {/* Form Container */}
+            <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="max-w-6xl mx-auto p-8 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 shadow-2xl"
+            >
 
-                    <div className="grid grid-cols-12 gap-8">
+                <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-10">
 
-                        <div className="col-span-12 md:col-span-6">
-                            <h2 className="text-xl font-bold mb-4 text-[#778da9] dark:text-[#9aa599]">Vehicle Information</h2>
+                    {/* LEFT */}
+                    <div className="space-y-5">
 
-                            <div className="space-y-4">
-                                <div>
-                                    <label className="block mb-1 font-semibold">Vehicle Name</label>
-                                    <input type="text" name="vehicleName" required className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                </div>
+                        <h2 className="text-xl font-semibold text-white mb-3">
+                            Vehicle Information
+                        </h2>
 
-                                <div>
-                                    <label className="block mb-1 font-semibold">Description</label>
-                                    <textarea name="description" rows="2" className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white"></textarea>
-                                </div>
+                        <Input label="Vehicle Name" name="vehicleName" />
+                        <Textarea label="Description" name="description" />
 
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block mb-1 font-semibold">Category</label>
-                                        <select name="category" required className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white">
-                                            <option value="">Select Category</option>
-                                            <option>Sedan</option>
-                                            <option>SUV</option>
-                                            <option>Electric</option>
-                                            <option>Van</option>
-                                            <option>Cycle</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label className="block mb-1 font-semibold">Year</label>
-                                        <input type="number" name="yearOfManufacture" className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                    </div>
+                        <div className="grid grid-cols-2 gap-4">
 
-                                    <div>
-                                        <label className="block mb-1 font-semibold">Ratings (0-5)</label>
-                                        <input type="number" name="ratings" min="0" max="5" step="0.1" className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                    </div>
-                                </div>
+                            <Select label="Category" name="category">
+                                <option>Sedan</option>
+                                <option>SUV</option>
+                                <option>Electric</option>
+                                <option>Van</option>
+                                <option>Cycle</option>
+                            </Select>
 
-                                <div>
-                                    <label className="block mb-1 font-semibold">Cover Image URL</label>
-                                    <input type="url" name="coverImage" className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                </div>
-
-                            </div>
+                            <Input label="Year" name="yearOfManufacture" type="number" />
                         </div>
 
-                        <div className="col-span-12 md:col-span-6">
+                        <Input label="Ratings (0-5)" name="ratings" type="number" />
+                        <Input label="Cover Image URL" name="coverImage" type="url" />
 
-                            <h2 className="text-xl font-bold mb-4 text-[#778da9] dark:text-[#9aa599]">Owner & Rental Details</h2>
-
-                            <div className="space-y-4">
-
-                                <div>
-                                    <label className="block mb-1 font-semibold">Owner Name</label>
-                                    <input type="text" name="owner" required className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                </div>
-
-                                <div>
-                                    <label className="block mb-1 font-semibold">Owner Email</label>
-                                    <input type="email" name="userEmail" value={user?.email || "Unknown"} readOnly className="w-full border rounded p-2 bg-gray-200 dark:bg-gray-700 dark:text-white cursor-not-allowed" />
-                                </div>
-
-                                <div>
-                                    <label className="block mb-1 font-semibold">Price Per Day (BDT)</label>
-                                    <input type="number" name="pricePerDay" min="0" required className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                </div>
-
-                                <div>
-                                    <label className="block mb-1 font-semibold">Location</label>
-                                    <input type="text" name="location" required className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white" />
-                                </div>
-
-                                <div>
-                                    <label className="block mb-1 font-semibold">Availability</label>
-                                    <select name="availability" className="w-full border rounded p-2 dark:bg-gray-800 dark:text-white">
-                                        <option>Available</option>
-                                        <option>Booked</option>
-                                    </select>
-                                </div>
-
-                            </div>
-                        </div>
                     </div>
 
-                    <div className="w-full flex justify-center mt-8">
-                        <button type="submit" className="px-8 py-3 rounded-lg font-semibold text-white bg-[#778da9] border-none hover:bg-[#1b263b] transition">Add Vehicle</button>
+                    {/* RIGHT */}
+                    <div className="space-y-5">
+
+                        <h2 className="text-xl font-semibold text-white mb-3">
+                            Owner & Rental Details
+                        </h2>
+
+                        <Input label="Owner Name" name="owner" />
+
+                        <Input
+                            label="Owner Email"
+                            name="userEmail"
+                            value={user?.email || ""}
+                            readOnly
+                        />
+
+                        <Input label="Price Per Day (BDT)" name="pricePerDay" type="number" />
+                        <Input label="Location" name="location" />
+
+                        <Select label="Availability" name="availability">
+                            <option>Available</option>
+                            <option>Booked</option>
+                        </Select>
+
+                    </div>
+
+                    {/* BUTTON */}
+                    <div className="md:col-span-2 flex justify-center mt-6">
+                        <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            type="submit"
+                            className="px-8 py-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-semibold shadow-lg transition"
+                        >
+                            Add Vehicle
+                        </motion.button>
                     </div>
 
                 </form>
-
-            </div>
-
+            </motion.div>
         </div>
     );
 };
 
 export default AddVehicle;
+
+/* Reusable components */
+const Input = ({ label, ...props }) => (
+    <div>
+        <label className="text-sm text-gray-300">{label}</label>
+        <input
+            {...props}
+            className="w-full mt-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-blue-400 outline-none"
+        />
+    </div>
+);
+
+const Textarea = ({ label, ...props }) => (
+    <div>
+        <label className="text-sm text-gray-300">{label}</label>
+        <textarea
+            {...props}
+            rows="3"
+            className="w-full mt-1 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white focus:border-blue-400 outline-none"
+        />
+    </div>
+);
+
+const Select = ({ label, children, ...props }) => (
+    <div>
+        <label className="text-sm text-gray-300">{label}</label>
+
+        <select
+            {...props}
+            className="w-full mt-1 px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-white focus:border-blue-400 outline-none"
+        >
+            {children}
+        </select>
+    </div>
+);

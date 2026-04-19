@@ -4,29 +4,24 @@ import { useSpring, animated } from "@react-spring/web";
 const Loading = () => {
   const props = useSpring({
     loop: true,
-    from: { opacity: 0.4, transform: "scale(0.85)" },
-    to: { opacity: 1, transform: "scale(1)" },
-    config: { tension: 120, friction: 14 }
+    from: { opacity: 0.4, transform: "scale(0.8)" },
+    to: { opacity: 1, transform: "scale(1.1)" },
+    config: { tension: 120, friction: 14 },
   });
 
   return (
-    <div className="w-full h-screen flex flex-col justify-center items-center bg-[#778da9]">
-      <animated.div
-        style={props}
-        className="w-16 h-16 rounded-full"
-      >
-        <div
-          className="w-full h-full rounded-full"
-          style={{
-            backgroundColor: "#415a77",
-            boxShadow: "0 0 20px rgba(107, 117, 106, 0.4)"
-          }}
-        ></div>
+    <div className="w-full h-screen flex flex-col justify-center items-center bg-black/40 backdrop-blur-md">
+
+      {/* Animated Loader */}
+      <animated.div style={props}>
+        <div className="w-16 h-16 rounded-full bg-blue-400 shadow-lg shadow-blue-500/30"></div>
       </animated.div>
 
-      <p className="text-white text-lg font-medium mt-4">
+      {/* Text */}
+      <p className="text-blue-400 text-lg font-medium mt-4 tracking-wide">
         Loading...
       </p>
+
     </div>
   );
 };
