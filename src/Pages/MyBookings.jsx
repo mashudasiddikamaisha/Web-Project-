@@ -15,8 +15,9 @@ const MyBookings = () => {
     useEffect(() => {
         if (!user?.email) return;
 
-        axios
-            .get(`https://travel-ease-server-phi.vercel.app/bookings?email=${user?.email}`)
+
+        axios.get(`http://localhost:3000/bookings?email=${user?.email}`)
+            // .get(`https://travel-ease-server-phi.vercel.app/bookings?email=${user?.email}`)
             .then((res) => {
                 setBookings(res.data);
                 setLoading(false);
@@ -29,6 +30,21 @@ const MyBookings = () => {
 
     if (loading) return <Loading></Loading>;
     if (error) return <Error404></Error404>
+    const handleCancel = async (id) => {
+        const confirmCancel = window.confirm("Are you sure you want to cancel this booking?");
+        if (!confirmCancel) return;
+
+        try {
+            await axios.delete(`http://localhost:3000/bookings/${id}`)
+
+            // remove from UI instantly
+            const updatedBookings = bookings.filter((b) => b._id !== id);
+            setBookings(updatedBookings);
+
+        } catch (error) {
+            alert("Failed to cancel booking");
+        }
+    };
 
     return (
         <div className="max-w-5xl mx-auto px-4 py-8">
@@ -75,6 +91,14 @@ const MyBookings = () => {
                                 <p className="text-gray-500 text-sm mb-4">
                                     Owner: <span className="font-medium text-gray-700">{booking.ownerName}</span>
                                 </p>
+                                <div className="p-5">
+                                    <button
+                                        onClick={() => handleCancel(booking._id)}
+                                        className="mt-3 px-4 py-2 rounded-lg text-white bg-red-500 hover:bg-red-600 transition"
+                                    >
+                                        Cancel Booking
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     ))}
