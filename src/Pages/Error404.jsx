@@ -6,7 +6,6 @@ const Error404 = () => {
   return (
     <div className="w-full h-screen flex flex-col justify-center items-center bg-black/30 backdrop-blur-md px-4 text-center text-white">
 
-      {/* Big Number */}
       <motion.h1
         className="text-[7rem] md:text-[9rem] font-extrabold text-blue-400"
         initial={{ scale: 0 }}
@@ -16,7 +15,6 @@ const Error404 = () => {
         404
       </motion.h1>
 
-      {/* Message */}
       <motion.p
         className="text-lg md:text-2xl text-gray-300 max-w-md"
         initial={{ opacity: 0 }}
@@ -26,7 +24,6 @@ const Error404 = () => {
         Oops! The page you’re looking for doesn’t exist or has been moved.
       </motion.p>
 
-      {/* Button */}
       <motion.div
         className="mt-6"
         initial={{ y: 20, opacity: 0 }}

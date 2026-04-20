@@ -105,7 +105,6 @@ const Register = () => {
 
                 <form onSubmit={handleRegister} className="space-y-4">
 
-                    {/* Name */}
                     <div>
                         <label className="text-sm text-gray-200">Name</label>
                         <input
@@ -120,7 +119,6 @@ const Register = () => {
                         )}
                     </div>
 
-                    {/* Email */}
                     <div>
                         <label className="text-sm text-gray-200">Email</label>
                         <input
@@ -132,7 +130,6 @@ const Register = () => {
                         />
                     </div>
 
-                    {/* Photo */}
                     <div>
                         <label className="text-sm text-gray-200">Photo URL</label>
                         <input
@@ -143,7 +140,6 @@ const Register = () => {
                         />
                     </div>
 
-                    {/* Password */}
                     <div>
                         <label className="text-sm text-gray-200">Password</label>
                         <input
@@ -160,7 +156,6 @@ const Register = () => {
                         )}
                     </div>
 
-                    {/* Register Button */}
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -170,14 +165,12 @@ const Register = () => {
                         Register
                     </motion.button>
 
-                    {/* Divider */}
                     <div className="flex items-center gap-3">
                         <div className="flex-1 h-[1px] bg-white/20"></div>
                         <span className="text-sm text-gray-300">OR</span>
                         <div className="flex-1 h-[1px] bg-white/20"></div>
                     </div>
 
-                    {/* Google */}
                     <motion.button
                         whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.95 }}

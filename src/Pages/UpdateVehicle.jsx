@@ -95,25 +95,18 @@ const UpdateVehicle = () => {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
 
-                    {/* Vehicle Name */}
                     <Input label="Vehicle Name" name="vehicleName" value={formData.vehicleName} onChange={handleChange} />
 
-                    {/* Owner */}
                     <Input label="Owner Name" name="owner" value={formData.owner} onChange={handleChange} />
 
-                    {/* Category */}
                     <Input label="Category" name="category" value={formData.category} onChange={handleChange} />
 
-                    {/* Price */}
                     <Input label="Price Per Day" name="pricePerDay" type="number" value={formData.pricePerDay} onChange={handleChange} />
 
-                    {/* Image */}
                     <Input label="Cover Image URL" name="coverImage" value={formData.coverImage} onChange={handleChange} />
 
-                    {/* Location */}
                     <Input label="Location" name="location" value={formData.location} onChange={handleChange} />
 
-                    {/* Submit */}
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}

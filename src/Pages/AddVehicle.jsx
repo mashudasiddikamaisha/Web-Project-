@@ -45,7 +45,6 @@ const AddVehicle = () => {
 
             <ToastContainer />
 
-            {/* Title */}
             <motion.h1
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -54,7 +53,6 @@ const AddVehicle = () => {
                 Add Vehicle
             </motion.h1>
 
-            {/* Form Container */}
             <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -63,7 +61,6 @@ const AddVehicle = () => {
 
                 <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-10">
 
-                    {/* LEFT */}
                     <div className="space-y-5">
 
                         <h2 className="text-xl font-semibold text-white mb-3">
@@ -91,7 +88,6 @@ const AddVehicle = () => {
 
                     </div>
 
-                    {/* RIGHT */}
                     <div className="space-y-5">
 
                         <h2 className="text-xl font-semibold text-white mb-3">
@@ -117,7 +113,6 @@ const AddVehicle = () => {
 
                     </div>
 
-                    {/* BUTTON */}
                     <div className="md:col-span-2 flex justify-center mt-6">
                         <motion.button
                             whileHover={{ scale: 1.05 }}
@@ -137,7 +132,6 @@ const AddVehicle = () => {
 
 export default AddVehicle;
 
-/* Reusable components */
 const Input = ({ label, ...props }) => (
     <div>
         <label className="text-sm text-gray-300">{label}</label>

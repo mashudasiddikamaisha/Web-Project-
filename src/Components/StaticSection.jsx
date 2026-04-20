@@ -13,7 +13,6 @@ const StaticSection = () => {
   return (
     <div className="w-full px-6 md:px-12 lg:px-20 py-20 space-y-24">
 
-      {/* ===== Categories ===== */}
       <section>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
@@ -38,14 +37,12 @@ const StaticSection = () => {
                 className="group relative block rounded-2xl overflow-hidden shadow-lg"
               >
 
-                {/* Image */}
                 <img
                   src={category.img}
                   alt={category.name}
                   className="w-full h-44 object-cover group-hover:scale-110 transition duration-500"
                 />
 
-                {/* Overlay */}
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition flex items-center justify-center">
                   <span className="text-white text-lg font-semibold tracking-wide">
                     {category.name}
@@ -59,10 +56,8 @@ const StaticSection = () => {
         </div>
       </section>
 
-      {/* ===== About Section ===== */}
-      <section className="bg-gradient-to-r from-black via-[#0f172a] to-black text-white rounded-2xl shadow-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-10">
+      <section className="bg-linear-to-r from-black via-[#0f172a] to-black text-white rounded-2xl shadow-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-10">
 
-        {/* Image */}
         <motion.img
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -72,7 +67,6 @@ const StaticSection = () => {
           className="w-full md:w-1/3 rounded-xl shadow-lg"
         />
 
-        {/* Text */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}

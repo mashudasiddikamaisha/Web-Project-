@@ -63,17 +63,14 @@ const VehicleDetails = () => {
 
             <div className="max-w-6xl mx-auto backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl shadow-2xl mt-8 p-6 text-white">
 
-                {/* TOP SECTION */}
                 <div className="grid md:grid-cols-2 gap-6">
 
-                    {/* IMAGE */}
                     <img
                         src={vehicle.coverImage}
                         alt={vehicle.vehicleName}
                         className="w-full h-[320px] object-cover rounded-xl"
                     />
 
-                    {/* DETAILS */}
                     <div className="flex flex-col justify-between">
 
                         <div className="space-y-3">
@@ -92,7 +89,6 @@ const VehicleDetails = () => {
                             </p>
                         </div>
 
-                        {/* BUTTON */}
                         <button
                             onClick={handleBooking}
                             className="mt-6 w-full py-2 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-semibold transition"
@@ -102,7 +98,6 @@ const VehicleDetails = () => {
                     </div>
                 </div>
 
-                {/* REVIEWS */}
                 <div className="mt-8 border-t border-white/20 pt-6">
 
                     <h2 className="text-xl font-semibold mb-4 text-blue-400">

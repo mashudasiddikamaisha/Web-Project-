@@ -45,7 +45,7 @@ const MyBookings = () => {
     };
 
     return (
-        <div className="min-h-screen px-4 py-10 bg-gradient-to-br from-[#1b263b] via-[#415a77] to-[#778da9]">
+        <div className="min-h-screen px-4 py-10 bg-linear-to-br from-[#1b263b] via-[#415a77] to-[#778da9]">
 
             <h1 className="text-3xl font-bold text-center text-blue-400 mt-8 mb-10">
                 My Bookings
@@ -64,7 +64,6 @@ const MyBookings = () => {
                             className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition"
                         >
 
-                            {/* Image */}
                             <div className="h-44 w-full">
                                 <img
                                     src={booking.image}
@@ -73,7 +72,6 @@ const MyBookings = () => {
                                 />
                             </div>
 
-                            {/* Content */}
                             <div className="p-5 text-white">
 
                                 <h2 className="text-xl font-semibold text-blue-400 mb-2">
@@ -99,7 +97,6 @@ const MyBookings = () => {
                                     </span>
                                 </p>
 
-                                {/* Button */}
                                 <button
                                     onClick={() => handleCancel(booking._id)}
                                     className="mt-5 w-full px-4 py-2 rounded-lg bg-blue-400 hover:bg-blue-600 transition text-white font-medium"

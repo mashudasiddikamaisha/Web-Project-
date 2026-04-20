@@ -9,18 +9,14 @@ const Footer = () => {
     return (
         <footer className="relative w-full mt-16 text-white overflow-hidden">
 
-            {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-[#0f172a] to-black"></div>
+            <div className="absolute inset-0 bg-linear-to-r from-black via-[#0f172a] to-black"></div>
 
-            {/* Top Glow Effect */}
-            <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-transparent to-black/40"></div>
+            <div className="absolute top-0 left-0 w-full h-24 bg-linear-to-b from-transparent to-black/40"></div>
 
             <div className="relative z-10 max-w-6xl mx-auto px-6 py-12">
 
-                {/* Grid Layout */}
                 <div className="grid md:grid-cols-3 gap-8 text-center md:text-left">
 
-                    {/* Brand */}
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -34,7 +30,6 @@ const Footer = () => {
                         </p>
                     </motion.div>
 
-                    {/* Links */}
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -47,7 +42,6 @@ const Footer = () => {
                         <Link to="/my-bookings" className="hover:text-blue-400 transition">My Bookings</Link>
                     </motion.div>
 
-                    {/* Socials */}
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -91,7 +85,6 @@ const Footer = () => {
                     </motion.div>
                 </div>
 
-                {/* Divider */}
                 <div className="border-t border-white/10 mt-10 pt-6 text-center text-sm text-gray-400">
                     © {new Date().getFullYear()} TravelEase. All rights reserved.
                 </div>

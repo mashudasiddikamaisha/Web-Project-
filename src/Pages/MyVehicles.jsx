@@ -53,14 +53,12 @@ const MyVehicles = () => {
   };
 
   return (
-    <div className="min-h-screen px-4 py-10 bg-gradient-to-br from-[#233452] via-[#415a77] to-[#778da9]">
+    <div className="min-h-screen px-4 py-10 bg-linear-to-br from-[#233452] via-[#415a77] to-[#778da9]">
 
-      {/* Title */}
       <h3 className="text-2xl font-bold text-center text-blue-400 mt-8 mb-6">
         My Vehicles: {vehicles.length}
       </h3>
 
-      {/* TABLE (desktop) */}
       <div className="hidden md:block max-w-6xl mx-auto overflow-x-auto">
         <table className="w-full text-white border border-white/10 rounded-xl overflow-hidden backdrop-blur-xl bg-white/10">
 
@@ -131,7 +129,6 @@ const MyVehicles = () => {
         </table>
       </div>
 
-      {/* MOBILE CARDS */}
       <div className="md:hidden space-y-4 mt-6 max-w-xl mx-auto">
         {vehicles.map((vehicle) => (
           <div

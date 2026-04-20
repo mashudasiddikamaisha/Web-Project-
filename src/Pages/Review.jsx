@@ -66,7 +66,6 @@ const Review = () => {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
 
-                    {/* Rating */}
                     <div>
                         <p className="text-gray-300 mb-2">Rating</p>
                         <div className="flex gap-2 text-2xl">
@@ -77,11 +76,10 @@ const Review = () => {
                                     onClick={() => setRating(num)}
                                     onMouseEnter={() => setHover(num)}
                                     onMouseLeave={() => setHover(0)}
-                                    className={`transition ${
-                                        num <= (hover || rating)
+                                    className={`transition ${num <= (hover || rating)
                                             ? "text-yellow-400 scale-110"
                                             : "text-gray-400"
-                                    }`}
+                                        }`}
                                 >
                                     <FaStar />
                                 </button>
@@ -89,7 +87,6 @@ const Review = () => {
                         </div>
                     </div>
 
-                    {/* Comment */}
                     <div>
                         <label className="text-sm text-gray-300">
                             Your Review
@@ -103,7 +100,6 @@ const Review = () => {
                         />
                     </div>
 
-                    {/* Submit */}
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}

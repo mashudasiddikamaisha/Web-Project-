@@ -39,8 +39,8 @@ const Login = () => {
             });
     };
 
-    
-   return (
+
+    return (
         <div className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-[#1b263b] via-[#415a77] to-[#778da9] mt-9">
 
             <Toaster position="top-right" />
@@ -58,7 +58,6 @@ const Login = () => {
 
                 <form onSubmit={handleLogin} className="space-y-5">
 
-                    {/* Email */}
                     <div>
                         <label className="text-sm text-gray-200">Email</label>
                         <input
@@ -72,7 +71,6 @@ const Login = () => {
                         />
                     </div>
 
-                    {/* Password */}
                     <div>
                         <label className="text-sm text-gray-200">Password</label>
                         <input
@@ -84,7 +82,6 @@ const Login = () => {
                         />
                     </div>
 
-                    {/* Forgot */}
                     <div className="text-right text-sm">
                         <Link
                             to="/forgot-password"
@@ -99,7 +96,6 @@ const Login = () => {
                         <p className="text-red-400 text-sm">{error}</p>
                     )}
 
-                    {/* Button */}
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
@@ -109,14 +105,12 @@ const Login = () => {
                         Login
                     </motion.button>
 
-                    {/* Divider */}
                     <div className="flex items-center gap-3">
                         <div className="flex-1 h-[1px] bg-white/20"></div>
                         <span className="text-sm text-gray-300">OR</span>
                         <div className="flex-1 h-[1px] bg-white/20"></div>
                     </div>
 
-                    {/* Google */}
                     <motion.button
                         whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.95 }}
@@ -128,7 +122,6 @@ const Login = () => {
                         Continue with Google
                     </motion.button>
 
-                    {/* Register */}
                     <p className="text-center text-sm pt-4 text-gray-200">
                         Don’t have an account?{" "}
                         <Link to="/register" className="text-blue-400 hover:underline">
@@ -139,7 +132,7 @@ const Login = () => {
             </motion.div>
         </div>
     );
-    
+
 };
 
 export default Login;

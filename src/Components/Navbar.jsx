@@ -28,7 +28,6 @@ const Navbar = () => {
 
             <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
 
-                {/* Logo */}
                 <motion.div
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -37,7 +36,6 @@ const Navbar = () => {
                     <Link to="/">TravelEase</Link>
                 </motion.div>
 
-                {/* Desktop Menu */}
                 <div className="hidden md:flex items-center gap-6 text-lg">
 
                     {["/", "/vehicles", "/my-bookings"].map((path, i) => (
@@ -63,10 +61,8 @@ const Navbar = () => {
                     )}
                 </div>
 
-                {/* Right Side */}
                 <div className="hidden md:flex items-center gap-4">
 
-                    {/* Theme Toggle */}
                     <motion.button
                         whileTap={{ scale: 0.9 }}
                         onClick={toggleTheme}
@@ -108,7 +104,6 @@ const Navbar = () => {
                     )}
                 </div>
 
-                {/* Mobile Menu Button */}
                 <button
                     className="md:hidden text-2xl"
                     onClick={() => setOpen(!open)}
@@ -117,7 +112,6 @@ const Navbar = () => {
                 </button>
             </div>
 
-            {/* Mobile Menu */}
             <AnimatePresence>
                 {open && (
                     <motion.div
@@ -171,7 +165,6 @@ const Navbar = () => {
                             </>
                         )}
 
-                        {/* Theme */}
                         <button
                             onClick={toggleTheme}
                             className="w-full text-left py-2 border-b border-white/10"
@@ -179,7 +172,6 @@ const Navbar = () => {
                             {theme === "light" ? "Dark Mode" : "Light Mode"}
                         </button>
 
-                        {/* Auth */}
                         {!user ? (
                             <div className="flex flex-col gap-2 pt-2">
                                 <Link to="/login" onClick={() => setOpen(false)}>Login</Link>

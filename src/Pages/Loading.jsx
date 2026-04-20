@@ -12,12 +12,10 @@ const Loading = () => {
   return (
     <div className="w-full h-screen flex flex-col justify-center items-center bg-black/40 backdrop-blur-md">
 
-      {/* Animated Loader */}
       <animated.div style={props}>
         <div className="w-16 h-16 rounded-full bg-blue-400 shadow-lg shadow-blue-500/30"></div>
       </animated.div>
 
-      {/* Text */}
       <p className="text-blue-400 text-lg font-medium mt-4 tracking-wide">
         Loading...
       </p>
